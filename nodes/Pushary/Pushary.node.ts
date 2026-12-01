@@ -327,6 +327,7 @@ export async function executeDecision(this: IExecuteFunctions): Promise<INodeExe
         url: `${baseUrl}/decisions${decisionId ? `/${encodeURIComponent(decisionId)}` : ''}`,
         ...(body ? { body } : {}), json: true, timeout: 30_000,
       }) as IDataObject
+      if (operation === 'create' && response?.status === 'stopped') throw new NodeOperationError(this.getNode(), 'The agent was stopped in Pushary, so no decision was opened and nobody was asked')
       if (!response || typeof response !== 'object' || typeof response.decisionId !== 'string' ||
         !['pending', 'answered', 'expired', 'cancelled'].includes(String(response.status))) throw new NodeOperationError(this.getNode(), 'Invalid decision response')
       if (operation !== 'create' && response.decisionId !== decisionId) throw new NodeOperationError(this.getNode(), 'Decision ID mismatch')

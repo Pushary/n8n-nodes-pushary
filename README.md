@@ -29,7 +29,7 @@ Use the default API URL. Only change it for a trusted development endpoint: your
 
 Add a **Pushary** node and select **Resource → Decision**.
 
-- **Create** requests a confirm decision asynchronously. Supply a trusted **Operation ID**, exact **Action** JSON, question, and expiration (60 seconds to 24 hours). The operation ID is the API idempotency key: retry with the same ID and identical inputs to reuse the decision. Changing the action requires a new operation version. Creation never returns `approved: true`, including replayed approvals.
+- **Create** requests a confirm decision asynchronously. Supply a trusted **Operation ID**, exact **Action** JSON, question, and expiration (60 seconds to 24 hours). The operation ID is the API idempotency key: retry with the same ID and identical inputs to reuse the decision. Changing the action requires a new operation version. Creation never returns `approved: true`, including replayed approvals. If the agent was stopped in Pushary, Create fails with that reason and no decision is opened.
 - **Check Approval** reads the saved Decision ID. Supply the original Operation ID and Action from trusted workflow state. It verifies the saved customer and action snapshot, then returns `approved: true` only for an answered confirm with `value: "yes"`. Pending, denied, expired, cancelled and non-confirm answers are not approvals. Missing or mismatched identity, changed action, malformed response and HTTP errors fail the node. With **Continue On Fail**, errors explicitly return `approved: false`.
 - **Cancel** cancels an existing decision. It never grants approval.
 

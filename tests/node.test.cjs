@@ -47,6 +47,11 @@ test('durable decisions bind approval to the recipient and unchanged action, and
   const run = async () => (await Pushary.prototype.execute.call(context))[0][0].json
   assert.equal((await run()).approved, false)
   await run()
+  response = { decisionId: 'never-stored', status: 'stopped', answered: false, handoffAction: 'stop' }
+  await assert.rejects(run, /agent was stopped in Pushary/)
+  params.operation = 'check'
+  await assert.rejects(run, /Invalid decision response/)
+  params.operation = 'create'
   assert.deepEqual(requests[0].body, requests[1].body)
   assert.equal(requests[0].body.idempotencyKey, params.operationId)
   assert.equal(requests[0].body.wait, false)
