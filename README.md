@@ -118,6 +118,6 @@ After publication, run `npx @n8n/scan-community-package n8n-nodes-pushary` and s
 - [n8n community-node verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines)
 - [Connect Pushary](https://pushary.com/docs/agents/connect-any-agent?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=readme)
 - [Human in the loop for n8n](https://pushary.com/human-in-the-loop-n8n?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=readme), with the workflow on one page
-- [Embed human approval in your product](https://pushary.com/docs/agents/embed?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=readme), the Partner guide behind the Decision resource
+- [Answers that come later](https://pushary.com/docs/agents/build/answers-later?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=readme), the create, wait and webhook guide behind the Decision resource
 - [Browser demo](https://pushary.com/try?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=readme) of one approval
 - Related repositories: [durable workflows](https://github.com/Pushary/pushary-durable) for Inngest, Temporal and Vercel Workflow, and the [server SDK](https://github.com/Pushary/pushary-server)
