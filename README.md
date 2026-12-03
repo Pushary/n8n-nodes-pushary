@@ -1,5 +1,23 @@
 # n8n-nodes-pushary
 
+Make your n8n AI workflow wait for a person's approval on their phone. They tap Approve or Deny, and the action runs only after a yes.
+
+Works on n8n Cloud and self-hosted n8n, as one verified Pushary node. Ask your own customers with Decisions, or ask yourself with Ask for Approval.
+
+<p align="center">
+  <img src="https://pushary.com/press/readme/builder-approval-light.png" alt="An AI finance agent asks its user on their phone to approve sending $300 to a vendor, with Approve, Deny and Deny with note" width="720" />
+</p>
+
+[Try an approval in your browser, no account needed](https://pushary.com/try?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=n8n-nodes-pushary) · [n8n guide](https://pushary.com/human-in-the-loop-n8n?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=n8n-nodes-pushary)
+
+## Questions this answers
+
+- **How do I add a human approval step to an n8n workflow?** Add the Pushary node with **Resource → Decision**, Create the request, then Check Approval. The action runs only when `approved === true`.
+- **Can the workflow ask me instead of a customer?** Yes. **Ask for Approval** under **Notification** asks you in the Pushary app, on the Agent, Agent Pro or Team plan.
+- **Does my customer need a Pushary account?** No. They connect the free Pushary app once through your enrollment link.
+- **What happens if nobody answers?** Pending, denied, expired and cancelled requests are never approvals, so the action does not run.
+- **Can I try it before signing up?** Yes. The [browser demo](https://pushary.com/try?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=n8n-nodes-pushary) needs no account. Asking your customers needs a Pushary Partner plan, from $99 a month.
+
 Customer approval for AI workflows using [Pushary](https://pushary.com/human-in-the-loop-n8n?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=guide)'s durable Decisions API. An AI can propose an action; your workflow holds that action until the intended customer approves its exact details.
 
 [Integration guide](https://pushary.com/human-in-the-loop-n8n?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=guide) · [Connect your first customer with Partner](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-n8n&utm_content=partner-start)
