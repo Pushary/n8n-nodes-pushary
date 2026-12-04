@@ -252,12 +252,13 @@
       "typeVersion": 1,
       "position": [
         -650,
-        -50
+        -250
       ],
       "parameters": {
-        "content": "## Dispatcher estimate queue\nFor a field-service dispatcher who needs the owner to clear an estimate before sending it. Each estimate has one current row in PostgreSQL. Filter status = Ready to send to find approved drafts. Your dispatcher sends the quote. This workflow never contacts the customer.",
-        "width": 530,
-        "height": 240
+        "content": "### How it works\nA quoting tool sends a draft estimate to an authenticated webhook. A worker picks one due row per minute, asks the owner to approve that revision on their phone, and updates a PostgreSQL queue. Dispatchers filter public.dispatch_estimate_queue for Ready to send. A newer revision needs its own answer. A declined estimate goes to Needs changes. An unanswered estimate goes On hold after the six-minute review window. The dispatcher sends the quote from the quoting tool.\n\n### Setup\nInstall the verified Pushary community node and pair the owner's phone with an Agent, Agent Pro or Team account. Select the same Pushary API credential on Ask estimate owner and Read saved phone answer. Select a Postgres credential on every database node. Give it permission to create the queue table and select, insert and update rows in a dedicated database. Run Initialize queue once. Set a Basic Auth credential on Receive estimate revision, publish the workflow, and send the sample below to its production HTTPS webhook.\n\n### Customization\nPass an immutable ID, a positive revision, a work description and a USD total in whole cents. Increase the revision when the scope or price changes. Give dispatchers read access to the queue.",
+        "width": 520,
+        "height": 650,
+        "color": 1
       }
     },
     {
@@ -266,13 +267,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        560,
-        -40
+        -60,
+        -170
       ],
       "parameters": {
-        "content": "## Setup\nUse a dedicated PostgreSQL database. Tested setup: n8n 2.48.7, PostgreSQL 16 and n8n-nodes-pushary 0.3.1. Select a Postgres credential on every database node with permission to create the queue table, then insert, read and update rows. Run Initialize queue once. Install [n8n-nodes-pushary](https://n8n.io/integrations/pushary/) and select the same paired owner\u2019s Pushary API credential on both phone nodes. Set Basic Auth on the webhook and publish.",
-        "width": 530,
-        "height": 240
+        "content": "## Create the dispatch queue\nRun this branch once using the workflow's database account. PostgreSQL keeps each draft and its latest review status between executions.",
+        "width": 650,
+        "height": 340,
+        "color": 7
       }
     },
     {
@@ -281,13 +283,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        820,
-        300
+        -60,
+        205
       ],
       "parameters": {
-        "content": "## Intake\nPOST one JSON object to the production webhook from your quoting tool. Use HTTPS and the configured Basic Auth. Example: `{\"estimate_id\":\"JOB-21\",\"revision\":1,\"scope\":\"Replace kitchen tap\",\"total_cents\":24500}`. Reuse the same ID and revision on retries. Increase the revision when scope or price changes. An older revision cannot replace a newer one.",
-        "width": 530,
-        "height": 240
+        "content": "## Receive a quote revision\nPOST this JSON with Basic Auth: `{\"estimate_id\":\"JOB-21\",\"revision\":1,\"scope\":\"Replace kitchen tap\",\"total_cents\":24500}`. Retries keep the same ID and revision. A changed scope or total needs a higher revision.",
+        "width": 830,
+        "height": 350,
+        "color": 7
       }
     },
     {
@@ -296,13 +299,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -650,
-        750
+        -60,
+        557
       ],
       "parameters": {
-        "content": "## Dispatcher checks\nThe worker handles one due row per minute. Yes marks the current revision Ready to send. No marks Needs changes. A pending reply stays open for six minutes. A later revision clears the previous decision. Inspect On hold rows and failed executions manually. If sending failed after a request may have reached the phone, reconcile it before submitting a new revision.",
-        "width": 530,
-        "height": 240
+        "content": "## Match the owner's reply to the current revision\nThe worker records the exact question ID. Only a matching yes clears the current price. Investigate failed executions and On hold rows before requesting another review.",
+        "width": 1490,
+        "height": 650,
+        "color": 7
       }
     },
     {
@@ -317,7 +321,8 @@
       "parameters": {
         "width": 1080,
         "height": 550,
-        "content": "## Workflow map\n![Dispatcher workflow from estimate intake to recorded owner answer](https://raw.githubusercontent.com/Pushary/n8n-nodes-pushary/193301f12d647b32903999df8963413aa35898da/examples/dispatcher-queue.png)"
+        "content": "## Workflow map\n![Dispatcher workflow from estimate intake to recorded owner answer](https://raw.githubusercontent.com/Pushary/n8n-nodes-pushary/193301f12d647b32903999df8963413aa35898da/examples/dispatcher-queue.png)",
+        "color": 7
       }
     }
   ],

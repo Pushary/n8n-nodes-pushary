@@ -75,7 +75,7 @@ Decision contents appear in n8n execution history. Configure access, retention a
 
 ## Pilot workflows
 
-- [Review a field-service estimate](examples/field-estimate-review.json). Connect a Pushary API credential to both Pushary nodes. The workflow asks the estimate owner about a sample draft and records their answer. The owner can then send or edit the draft in the tool they already use.
+- [Review a field-service estimate](examples/field-estimate-review.json). In a new n8n workflow, choose **Import from File**, select this JSON, and follow the setup note on the canvas. The workflow asks the owner to review a sample USD 185 estimate from their phone. Run it twice and try both answers. The last node records `ready_for_owner` or `needs_changes` and keeps the estimate as a draft.
 - [Review a Gorgias refund exception](examples/gorgias-refund-review.json). Connect a Pushary Decision API credential to both Pushary nodes with an enrolled test reviewer. The workflow returns a private ticket note for an operator to paste into a sandbox ticket. Change the synthetic operation ID for a new proposal. Keep it stable when retrying the same proposal.
 
 Both templates start manually and use synthetic proposal data. Start with a paired test phone and confirm the approve and deny outcomes before connecting either workflow to a client system. The Gorgias workflow produces a note for staff review. Existing staff issue any approved refund through their normal process.

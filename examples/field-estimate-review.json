@@ -1,9 +1,9 @@
 {
-  "name": "Review a draft field-service estimate from your phone",
+  "name": "Review draft field-service estimates by phone with Pushary",
   "nodes": [
     {
       "id": "1fe26b28-ca25-5da6-889d-fe8169d1233f",
-      "name": "Manual Trigger",
+      "name": "Start estimate review",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
@@ -123,10 +123,49 @@
         "jsonOutput": "={{ (() => { const estimate = $('Sample Estimate').first().json; const answered = $json.status === 'answered' && $json.answered === true && $json.type === 'confirm'; const review = answered && $json.value === 'yes' ? 'ready_for_owner' : answered && $json.value === 'no' ? 'needs_changes' : 'held'; return JSON.stringify({ estimateId: estimate.estimateId, version: estimate.version, review, correlationId: $json.correlationId || null, estimateSent: false }); })() }}",
         "options": {}
       }
+    },
+    {
+      "id": "e319b328-73c5-4765-a605-2b155ebed565",
+      "name": "Estimate review overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-560, -280],
+      "parameters": {
+        "color": 1,
+        "width": 460,
+        "height": 520,
+        "content": "### How it works\nA dispatcher starts a review for a sample thermostat estimate. Pushary asks the account owner on their phone whether this revision is ready for follow-up. The workflow checks the same question every two minutes while it is pending, for up to six minutes. The final node records the revision as ready, needing changes, or held. The estimate stays a draft in every case.\n\n### Setup\nInstall the verified Pushary community node. Sign in to the Pushary phone app with your Agent, Agent Pro or Team account and enable notifications. Create a key in Pushary Settings → API keys. Add a Pushary API credential in n8n and select it on Ask Estimate Owner and Read Estimate Answer. Run the workflow manually, answer on your phone, and inspect Record Estimate Decision in the execution.\n\n### Customization\nChange the sample estimate ID, version, work description and total. To test a revision, start a new review. Use a test device when you first connect a real intake source."
+      }
+    },
+    {
+      "id": "b9ac7126-3561-44db-b642-4c44fe8d9834",
+      "name": "Prepare the owner question",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-40, -150],
+      "parameters": {
+        "color": 7,
+        "width": 695,
+        "height": 325,
+        "content": "## Ask once about this revision\nKeep the amount and scope with the revision so the owner can recognize exactly which estimate they are reviewing."
+      }
+    },
+    {
+      "id": "306554fd-4ca7-4445-a870-0fc6d78f21d2",
+      "name": "Check the answer and record the draft",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [675, -240],
+      "parameters": {
+        "color": 7,
+        "width": 730,
+        "height": 510,
+        "content": "## Record the owner's decision\nA confirmed yes marks the draft ready for follow-up. A confirmed no requests changes. Other terminal results and questions still pending at the cutoff hold the draft."
+      }
     }
   ],
   "connections": {
-    "Manual Trigger": {
+    "Start estimate review": {
       "main": [
         [
           {
